@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriPro Tractors — 小型拖拉机外贸出口</title>
+<style>
+/* ===== Reset & Variables ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#2d6a1e;
+  --primary-dark:#1b4d12;
+  --accent:#f0a500;
+  --accent-dark:#c78500;
+  --dark:#1a1a2e;
+  --gray:#6b7280;
+  --light:#f8f9fa;
+  --white:#fff;
+  --shadow:0 4px 20px rgba(0,0,0,.08);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.12);
+  --radius:12px;
+  --transition:all .3s ease;
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--dark);line-height:1.6;overflow-x:hidden}
+
+/* ===== Navbar ===== */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  box-shadow:0 1px 8px rgba(0,0,0,.06);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;color:var(--primary);text-decoration:none}
+.nav-logo .logo-icon{width:42px;height:42px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--dark);font-weight:500;font-size:.92rem;transition:var(--transition);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:var(--transition)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover{color:var(--primary)}
+.lang-toggle{
+  background:var(--primary);color:#fff;border:none;padding:7px 16px;border-radius:20px;
+  cursor:pointer;font-weight:600;font-size:.85rem;transition:var(--transition)
+}
+.lang-toggle:hover{background:var(--primary-dark)}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--dark)}
+
+/* ===== Hero Section ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1b4d12 0%,#2d6a1e 30%,#3d8b2e 60%,#5a9e3f 100%);
+  position:relative;overflow:hidden;padding:100px 40px 60px
+}
+.hero::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:140px;
+  background:linear-gradient(to top right,transparent 49%,rgba(255,255,255,.06) 50%);
+}
+.hero::after{
+  content:'';position:absolute;top:20%;right:-60px;width:400px;height:400px;
+  background:rgba(255,255,255,.04);border-radius:50%;
+}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:800px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);color:#fff;padding:6px 18px;border-radius:20px;font-size:.88rem;margin-bottom:20px;backdrop-filter:blur(4px)}
+.hero h1{font-size:3.2rem;font-weight:900;color:#fff;margin-bottom:16px;line-height:1.2}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:1.15rem;color:rgba(255,255,255,.85);margin-bottom:36px;max-width:600px;margin-left:auto;margin-right:auto}
+.cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 32px;border-radius:30px;font-weight:700;font-size:.95rem;cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-block;border:none}
+.btn-primary{background:var(--accent);color:#1a1a2e}
+.btn-primary:hover{background:#ffb820;transform:translateY(-2px);box-shadow:0 8px 25px rgba(240,165,0,.4)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:50px;justify-content:center;margin-top:60px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:2.4rem;font-weight:900;color:var(--accent)}
+.hero-stat .label{color:rgba(255,255,255,.75);font-size:.88rem}
+
+/* ===== Section Common ===== */
+.section{padding:90px 40px}
+.section-header{text-align:center;margin-bottom:56px}
+.section-header h2{font-size:2.2rem;font-weight:800;color:var(--dark);margin-bottom:12px}
+.section-header p{color:var(--gray);font-size:1.05rem;max-width:600px;margin:0 auto}
+.section-divider{width:60px;height:4px;background:var(--accent);border-radius:2px;margin:16px auto 0}
+.container{max-width:1200px;margin:0 auto}
+
+/* ===== Products ===== */
+.products{background:var(--light)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.product-card{
+  background:var(--white);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:var(--transition)
+}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.product-img{
+  height:220px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden
+}
+.product-img svg{width:160px;height:120px}
+.product-tag{position:absolute;top:14px;right:14px;background:var(--accent);color:#1a1a2e;padding:4px 12px;border-radius:12px;font-size:.78rem;font-weight:700}
+.product-body{padding:22px}
+.product-body h3{font-size:1.25rem;font-weight:700;margin-bottom:6px}
+.product-type{color:var(--primary);font-weight:600;font-size:.88rem;margin-bottom:10px}
+.product-specs{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.product-spec{font-size:.82rem;color:var(--gray);display:flex;align-items:center;gap:4px}
+.product-spec .spec-icon{font-size:1rem}
+.product-features{list-style:none;margin-bottom:14px}
+.product-features li{font-size:.85rem;color:#555;padding:3px 0;padding-left:18px;position:relative}
+.product-features li::before{content:'✓';position:absolute;left:0;color:var(--primary);font-weight:700}
+.product-price{font-size:1.35rem;font-weight:800;color:var(--primary-dark)}
+.product-price small{font-size:.8rem;color:var(--gray);font-weight:400}
+
+/* ===== Advantages ===== */
+.advantages{background:var(--white)}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.adv-card{text-align:center;padding:36px 24px;border-radius:var(--radius);transition:var(--transition);border:1px solid transparent}
+.adv-card:hover{border-color:#e0e0e0;box-shadow:var(--shadow)}
+.adv-icon{width:70px;height:70px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.adv-icon.green{background:#e8f5e9;color:var(--primary)}
+.adv-icon.orange{background:#fff3e0;color:#e65100}
+.adv-icon.blue{background:#e3f2fd;color:#1565c0}
+.adv-icon.purple{background:#f3e5f5;color:#7b1fa2}
+.adv-card h4{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.adv-card p{color:var(--gray);font-size:.88rem}
+
+/* ===== About ===== */
+.about{background:var(--dark);color:#fff}
+.about .section-header h2,.about .section-header p{color:#fff}
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-text p{margin-bottom:16px;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.8}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-stat{background:rgba(255,255,255,.06);border-radius:var(--radius);padding:28px;text-align:center}
+.about-stat .num{font-size:2rem;font-weight:900;color:var(--accent)}
+.about-stat .label{color:rgba(255,255,255,.7);font-size:.85rem;margin-top:4px}
+
+/* ===== Contact ===== */
+.contact{background:var(--light)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-form{background:var(--white);padding:36px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px;font-size:.9rem}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;
+  font-size:.92rem;transition:var(--transition);font-family:inherit;background:var(--light)
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(45,106,30,.1)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-submit{width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;transition:var(--transition)}
+.form-submit:hover{background:var(--primary-dark)}
+.form-error{color:#d32f2f;font-size:.82rem;margin-top:4px;display:none}
+.form-group.error input,.form-group.error select,.form-group.error textarea{border-color:#d32f2f}
+.form-group.error .form-error{display:block}
+.contact-info{padding:36px}
+.contact-info h3{font-size:1.3rem;margin-bottom:20px}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.contact-item .icon{width:44px;height:44px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;flex-shrink:0}
+.contact-item h4{font-size:.92rem;margin-bottom:2px}
+.contact-item p{color:var(--gray);font-size:.88rem}
+
+/* ===== Footer ===== */
+.footer{background:var(--dark);color:rgba(255,255,255,.7);padding:40px;text-align:center}
+.footer-links{display:flex;gap:24px;justify-content:center;list-style:none;margin-bottom:16px;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.88rem;transition:var(--transition)}
+.footer-links a:hover{color:var(--accent)}
+.footer p{font-size:.85rem}
+
+/* ===== Back to Top ===== */
+.back-to-top{
+  position:fixed;bottom:30px;right:30px;z-index:999;
+  width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;
+  border:none;cursor:pointer;font-size:1.3rem;box-shadow:var(--shadow-lg);
+  transition:var(--transition);opacity:0;visibility:hidden;transform:translateY(10px)
+}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:9999;
+  background:#2e7d32;color:#fff;padding:14px 28px;border-radius:30px;
+  font-weight:600;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .4s ease
+}
+.toast.show{opacity:1}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .navbar{padding:0 20px}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#fff;padding:20px;gap:16px;box-shadow:var(--shadow)}
+  .mobile-menu-btn{display:block}
+  .hero h1{font-size:2rem}
+  .hero p{font-size:1rem}
+  .hero-stats{gap:30px}
+  .hero-stat .num{font-size:1.8rem}
+  .section{padding:60px 20px}
+  .section-header h2{font-size:1.6rem}
+  .about-content{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">
+    <span class="logo-icon">🚜</span>
+    <span data-i18n="brand">AgriPro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" data-i18n="nav_home">首页</a></li>
+    <li><a href="#products" data-i18n="nav_products">产品</a></li>
+    <li><a href="#advantages" data-i18n="nav_advantages">优势</a></li>
+    <li><a href="#about" data-i18n="nav_about">关于我们</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">联系我们</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN / 中文</button>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero_badge">🌍 专业拖拉机制造商 | 出口全球30+国家</div>
+    <h1 data-i18n="hero_title">品质小型拖拉机<br><span>助力全球农业</span></h1>
+    <p data-i18n="hero_sub">从果园到农场，我们提供全系列 25HP-70HP 小型拖拉机，通过 EPA/EU 认证，极具竞争力的出厂价格，一站式出口服务。</p>
+    <div class="cta-group">
+      <a href="#products" class="btn btn-primary" data-i18n="hero_cta1">浏览产品</a>
+      <a href="#contact" class="btn btn-outline" data-i18n="hero_cta2">获取报价</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">30+</div><div class="label" data-i18n="hero_stat1">出口国家</div></div>
+      <div class="hero-stat"><div class="num">15年</div><div class="label" data-i18n="hero_stat2">制造经验</div></div>
+      <div class="hero-stat"><div class="num">5000+</div><div class="label" data-i18n="hero_stat3">年产量（台）</div></div>
+      <div class="hero-stat"><div class="num">CE/EPA</div><div class="label" data-i18n="hero_stat4">国际认证</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Products ===== -->
+<section class="section products" id="products">
+  <div class="container">
+    <div class="section-header">
+      <h2 data-i18n="products_title">产品系列</h2>
+      <p data-i18n="products_sub">覆盖 25HP 至 70HP，满足果园、农场、工程等多种场景需求</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ===== Advantages ===== -->
+<section class="section advantages" id="advantages">
+  <div class="container">
+    <div class="section-header">
+      <h2 data-i18n="adv_title">为什么选择我们</h2>
+      <p data-i18n="adv_sub">不仅仅是制造商，更是您值得信赖的长期合作伙伴</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-icon green">🏭</div>
+        <h4 data-i18n="adv1_title">自营工厂</h4>
+        <p data-i18n="adv1_desc">15年制造经验，占地 50,000㎡，全流程品控，从铸造到总装一站式生产</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon orange">💰</div>
+        <h4 data-i18n="adv2_title">出厂价格</h4>
+        <p data-i18n="adv2_desc">无中间商加价，厂家直供，比同级竞品低 15%-25%，量大更优</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon blue">📋</div>
+        <h4 data-i18n="adv3_title">国际认证</h4>
+        <p data-i18n="adv3_desc">通过 CE、EPA、ISO9001 认证，符合欧美排放标准，可顺利清关</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon purple">🚢</div>
+        <h4 data-i18n="adv4_title">全球物流</h4>
+        <p data-i18n="adv4_desc">专业出口包装，合作船公司海运/中欧班列/空运，门到门一站式服务</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon green">🔧</div>
+        <h4 data-i18n="adv5_title">售后保障</h4>
+        <p data-i18n="adv5_desc">12个月整车质保，免费配件目录，视频远程指导维修，紧急配件空运</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon orange">🎨</div>
+        <h4 data-i18n="adv6_title">OEM/ODM</h4>
+        <p data-i18n="adv6_desc">支持品牌定制、颜色定制、配置定制，最低 5 台起订，60 天交付</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-header">
+      <h2 data-i18n="about_title">关于 AgriPro</h2>
+      <p data-i18n="about_sub">深耕小型拖拉机出口领域十余年</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-content">
+      <div class="about-text">
+        <p data-i18n="about_p1">AgriPro 成立于 2011 年，总部位于中国山东潍坊——中国最大的小型拖拉机制造基地。我们专注于 25HP-70HP 小型农用拖拉机的研发、制造与出口。</p>
+        <p data-i18n="about_p2">我们的产品远销东南亚、非洲、南美、中东、东欧等 30 多个国家和地区，与 200+ 海外经销商建立了长期稳定的合作关系。无论是标准机型还是定制化需求，我们都能以极具竞争力的价格和可靠的品质满足您的市场需求。</p>
+        <p data-i18n="about_p3">每一台出厂的拖拉机都经过严格的台架测试和场地测试，确保在各类复杂地形和气候条件下都能稳定运行。</p>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="num">2011</div><div class="label" data-i18n="about_stat1">成立年份</div></div>
+        <div class="about-stat"><div class="num">50,000㎡</div><div class="label" data-i18n="about_stat2">工厂面积</div></div>
+        <div class="about-stat"><div class="num">200+</div><div class="label" data-i18n="about_stat3">海外经销商</div></div>
+        <div class="about-stat"><div class="num">30+</div><div class="label" data-i18n="about_stat4">出口国家</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2 data-i18n="contact_title">获取报价</h2>
+      <p data-i18n="contact_sub">留下您的需求，我们将在 24 小时内回复</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form" id="inquiryForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group" id="nameGroup">
+            <label data-i18n="form_name">姓名 / 公司名</label>
+            <input type="text" id="name" placeholder="John Doe / ABC Imports">
+            <span class="form-error" data-i18n="form_name_error">请输入姓名或公司名</span>
+          </div>
+          <div class="form-group" id="emailGroup">
+            <label data-i18n="form_email">邮箱</label>
+            <input type="email" id="email" placeholder="john@example.com">
+            <span class="form-error" data-i18n="form_email_error">请输入有效的邮箱地址</span>
+          </div>
+        </div>
+        <div class="form-group" id="productGroup">
+          <label data-i18n="form_product">意向产品</label>
+          <select id="product">
+            <option value="" data-i18n="form_product_placeholder">请选择产品型号</option>
+          </select>
+          <span class="form-error" data-i18n="form_product_error">请选择意向产品</span>
+        </div>
+        <div class="form-group" id="messageGroup">
+          <label data-i18n="form_message">留言</label>
+          <textarea id="message" data-i18n-placeholder="form_message_placeholder" placeholder="请描述您的需求：数量、配置要求、目的港口等"></textarea>
+          <span class="form-error" data-i18n="form_message_error">请输入留言内容</span>
+        </div>
+        <button type="submit" class="form-submit" data-i18n="form_submit">🚀 提交询价</button>
+      </form>
+      <div class="contact-info">
+        <h3 data-i18n="contact_info_title">联系信息</h3>
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <div><h4 data-i18n="contact_addr_label">地址</h4><p data-i18n="contact_addr">中国山东省潍坊市农业装备产业园 A-12</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📧</div>
+          <div><h4 data-i18n="contact_email_label">邮箱</h4><p>export@agripro-tractors.com</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div><h4 data-i18n="contact_phone_label">电话 / WhatsApp</h4><p>+86 536-8888-666</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🕐</div>
+          <div><h4 data-i18n="contact_hours_label">工作时间</h4><p data-i18n="contact_hours">周一至周五 8:00-18:00 (GMT+8)</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <ul class="footer-links">
+    <li><a href="#hero" data-i18n="nav_home">首页</a></li>
+    <li><a href="#products" data-i18n="nav_products">产品</a></li>
+    <li><a href="#advantages" data-i18n="nav_advantages">优势</a></li>
+    <li><a href="#about" data-i18n="nav_about">关于我们</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">联系我们</a></li>
+  </ul>
+  <p>&copy; 2026 AgriPro Tractors. <span data-i18n="footer_rights">版权所有</span></p>
+</footer>
+
+<!-- ===== Back to Top ===== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== i18n ===== */
+const i18n = {
+  zh: {
+    brand: 'AgriPro',
+    nav_home: '首页', nav_products: '产品', nav_advantages: '优势', nav_about: '关于我们', nav_contact: '联系我们',
+    hero_badge: '🌍 专业拖拉机制造商 | 出口全球30+国家',
+    hero_title: '品质小型拖拉机<br><span>助力全球农业</span>',
+    hero_sub: '从果园到农场，我们提供全系列 25HP-70HP 小型拖拉机，通过 EPA/EU 认证，极具竞争力的出厂价格，一站式出口服务。',
+    hero_cta1: '浏览产品', hero_cta2: '获取报价',
+    hero_stat1: '出口国家', hero_stat2: '制造经验', hero_stat3: '年产量（台）', hero_stat4: '国际认证',
+    products_title: '产品系列',
+    products_sub: '覆盖 25HP 至 70HP，满足果园、农场、工程等多种场景需求',
+    adv_title: '为什么选择我们',
+    adv_sub: '不仅仅是制造商，更是您值得信赖的长期合作伙伴',
+    adv1_title: '自营工厂', adv1_desc: '15年制造经验，占地 50,000㎡，全流程品控，从铸造到总装一站式生产',
+    adv2_title: '出厂价格', adv2_desc: '无中间商加价，厂家直供，比同级竞品低 15%-25%，量大更优',
+    adv3_title: '国际认证', adv3_desc: '通过 CE、EPA、ISO9001 认证，符合欧美排放标准，可顺利清关',
+    adv4_title: '全球物流', adv4_desc: '专业出口包装，合作船公司海运/中欧班列/空运，门到门一站式服务',
+    adv5_title: '售后保障', adv5_desc: '12个月整车质保，免费配件目录，视频远程指导维修，紧急配件空运',
+    adv6_title: 'OEM/ODM', adv6_desc: '支持品牌定制、颜色定制、配置定制，最低 5 台起订，60 天交付',
+    about_title: '关于 AgriPro',
+    about_sub: '深耕小型拖拉机出口领域十余年',
+    about_p1: 'AgriPro 成立于 2011 年，总部位于中国山东潍坊——中国最大的小型拖拉机制造基地。我们专注于 25HP-70HP 小型农用拖拉机的研发、制造与出口。',
+    about_p2: '我们的产品远销东南亚、非洲、南美、中东、东欧等 30 多个国家和地区，与 200+ 海外经销商建立了长期稳定的合作关系。无论是标准机型还是定制化需求，我们都能以极具竞争力的价格和可靠的品质满足您的市场需求。',
+    about_p3: '每一台出厂的拖拉机都经过严格的台架测试和场地测试，确保在各类复杂地形和气候条件下都能稳定运行。',
+    about_stat1: '成立年份', about_stat2: '工厂面积', about_stat3: '海外经销商', about_stat4: '出口国家',
+    contact_title: '获取报价',
+    contact_sub: '留下您的需求，我们将在 24 小时内回复',
+    form_name: '姓名 / 公司名', form_email: '邮箱', form_product: '意向产品', form_message: '留言',
+    form_name_error: '请输入姓名或公司名', form_email_error: '请输入有效的邮箱地址',
+    form_product_error: '请选择意向产品', form_message_error: '请输入留言内容',
+    form_product_placeholder: '请选择产品型号',
+    form_message_placeholder: '请描述您的需求：数量、配置要求、目的港口等',
+    form_submit: '🚀 提交询价',
+    contact_info_title: '联系信息',
+    contact_addr_label: '地址', contact_addr: '中国山东省潍坊市农业装备产业园 A-12',
+    contact_email_label: '邮箱', contact_phone_label: '电话 / WhatsApp',
+    contact_hours_label: '工作时间', contact_hours: '周一至周五 8:00-18:00 (GMT+8)',
+    footer_rights: '版权所有',
+    toast_success: '✅ 询价已提交！我们将在 24 小时内与您联系。',
+    tag_new: '新款',
+    product_type_orchard: '果园拖拉机', product_type_multi: '多功能拖拉机', product_type_farm: '农场拖拉机',
+    product_type_heavy: '重型拖拉机', product_type_crawler: '履带拖拉机', product_type_compact: '紧凑型拖拉机',
+    spec_engine: '发动机', spec_cylinder: '缸',
+    feat_orchard_1: '窄轮距设计，适合果园作业', feat_orchard_2: '转弯半径小，灵活机动',
+    feat_orchard_3: '标配遮阳棚，可选装驾驶室',
+    feat_multi_1: '三点悬挂，适配多种农具', feat_multi_2: '8前进+2后退档位',
+    feat_multi_3: '液压转向，操作轻便',
+    feat_farm_1: '四轮驱动，牵引力强', feat_farm_2: '加强型底盘，适应重负荷作业',
+    feat_farm_3: '大油箱，续航时间长',
+    feat_heavy_1: '涡轮增压发动机', feat_heavy_2: '同步器换挡，换挡平顺',
+    feat_heavy_3: '冷暖空调驾驶室',
+    feat_crawler_1: '橡胶履带，不伤路面', feat_crawler_2: '接地比压小，通过性好',
+    feat_crawler_3: '适合水田、泥泞地形',
+    feat_compact_1: '结构紧凑，便于运输', feat_compact_2: '经济省油，使用成本低',
+    feat_compact_3: '一机多用，性价比高',
+    hp: '马力', price: 'FOB 价格'
+  },
+  en: {
+    brand: 'AgriPro',
+    nav_home: 'Home', nav_products: 'Products', nav_advantages: 'Advantages', nav_about: 'About Us', nav_contact: 'Contact',
+    hero_badge: '🌍 Professional Tractor Manufacturer | Exporting to 30+ Countries',
+    hero_title: 'Quality Compact Tractors<br><span>Empowering Global Agriculture</span>',
+    hero_sub: 'From orchards to farms, we offer a full range of 25HP-70HP compact tractors with EPA/EU certifications, competitive factory pricing, and one-stop export services.',
+    hero_cta1: 'View Products', hero_cta2: 'Get a Quote',
+    hero_stat1: 'Export Countries', hero_stat2: 'Years of Experience', hero_stat3: 'Annual Output (units)', hero_stat4: 'Certifications',
+    products_title: 'Product Lineup',
+    products_sub: 'From 25HP to 70HP, covering orchards, farms, construction, and more',
+    adv_title: 'Why Choose Us',
+    adv_sub: 'More than a manufacturer — your trusted long-term partner',
+    adv1_title: 'Own Factory', adv1_desc: '15 years of manufacturing, 50,000m² facility, full-process quality control from casting to final assembly',
+    adv2_title: 'Factory Pricing', adv2_desc: 'No middlemen markup, direct factory supply, 15%-25% lower than comparable brands',
+    adv3_title: 'Certifications', adv3_desc: 'CE, EPA, ISO9001 certified, compliant with EU & US emission standards for smooth customs clearance',
+    adv4_title: 'Global Logistics', adv4_desc: 'Professional export packaging, sea freight / China-Europe railway / air freight, door-to-door service',
+    adv5_title: 'After-Sales Support', adv5_desc: '12-month warranty, free parts catalog, remote video troubleshooting, emergency air-shipped spare parts',
+    adv6_title: 'OEM / ODM', adv6_desc: 'Brand, color, and configuration customization available, MOQ 5 units, 60-day delivery',
+    about_title: 'About AgriPro',
+    about_sub: 'Over a decade of expertise in compact tractor exports',
+    about_p1: 'Founded in 2011 and headquartered in Weifang, Shandong — China\'s largest compact tractor manufacturing hub — AgriPro specializes in the R&D, manufacturing, and export of 25HP-70HP compact agricultural tractors.',
+    about_p2: 'Our products are exported to 30+ countries and regions across Southeast Asia, Africa, South America, the Middle East, and Eastern Europe, with 200+ overseas distributors as long-term partners. From standard models to custom requirements, we deliver competitive pricing and reliable quality.',
+    about_p3: 'Every tractor leaving our factory undergoes rigorous bench testing and field testing to ensure reliable performance across diverse terrains and climates.',
+    about_stat1: 'Established', about_stat2: 'Factory Area', about_stat3: 'Distributors', about_stat4: 'Export Countries',
+    contact_title: 'Get a Quote',
+    contact_sub: 'Leave your requirements and we\'ll respond within 24 hours',
+    form_name: 'Name / Company', form_email: 'Email', form_product: 'Product of Interest', form_message: 'Message',
+    form_name_error: 'Please enter your name or company', form_email_error: 'Please enter a valid email',
+    form_product_error: 'Please select a product', form_message_error: 'Please enter your message',
+    form_product_placeholder: 'Select a product model',
+    form_message_placeholder: 'Describe your needs: quantity, configuration, destination port, etc.',
+    form_submit: '🚀 Submit Inquiry',
+    contact_info_title: 'Contact Info',
+    contact_addr_label: 'Address', contact_addr: 'A-12 Agricultural Equipment Industrial Park, Weifang, Shandong, China',
+    contact_email_label: 'Email', contact_phone_label: 'Phone / WhatsApp',
+    contact_hours_label: 'Business Hours', contact_hours: 'Mon-Fri 8:00-18:00 (GMT+8)',
+    footer_rights: 'All Rights Reserved',
+    toast_success: '✅ Inquiry submitted! We will contact you within 24 hours.',
+    tag_new: 'New',
+    product_type_orchard: 'Orchard Tractor', product_type_multi: 'Multi-Purpose Tractor', product_type_farm: 'Farm Tractor',
+    product_type_heavy: 'Heavy-Duty Tractor', product_type_crawler: 'Crawler Tractor', product_type_compact: 'Compact Tractor',
+    spec_engine: 'Engine', spec_cylinder: 'cyl',
+    feat_orchard_1: 'Narrow track design for orchards', feat_orchard_2: 'Tight turning radius, highly maneuverable',
+    feat_orchard_3: 'Standard canopy, optional cabin',
+    feat_multi_1: '3-point hitch, compatible with multiple implements', feat_multi_2: '8F+2R gearbox',
+    feat_multi_3: 'Hydrostatic steering for easy operation',
+    feat_farm_1: '4WD with strong traction', feat_farm_2: 'Reinforced chassis for heavy-duty tasks',
+    feat_farm_3: 'Large fuel tank for extended operation',
+    feat_heavy_1: 'Turbocharged engine', feat_heavy_2: 'Synchromesh transmission for smooth shifting',
+    feat_heavy_3: 'AC cabin with heating',
+    feat_crawler_1: 'Rubber tracks, road-friendly', feat_crawler_2: 'Low ground pressure, excellent flotation',
+    feat_crawler_3: 'Ideal for paddy fields and muddy terrain',
+    feat_compact_1: 'Compact design for easy transport', feat_compact_2: 'Fuel-efficient, low operating cost',
+    feat_compact_3: 'Versatile, great value for money',
+    hp: 'HP', price: 'FOB Price'
+  }
+};
+
+const products = [
+  { id:'t250', model:'T-250', hp:25, typeKey:'product_type_orchard', price:'$4,200 - $5,800', tag:true, engine:'25', cyl:3, features:['feat_orchard_1','feat_orchard_2','feat_orchard_3'] },
+  { id:'t404', model:'T-404', hp:40, typeKey:'product_type_multi', price:'$6,500 - $8,200', tag:false, engine:'40', cyl:4, features:['feat_multi_1','feat_multi_2','feat_multi_3'] },
+  { id:'t504', model:'T-504', hp:50, typeKey:'product_type_farm', price:'$8,800 - $11,000', tag:false, engine:'50', cyl:4, features:['feat_farm_1','feat_farm_2','feat_farm_3'] },
+  { id:'t704', model:'T-704', hp:70, typeKey:'product_type_heavy', price:'$13,500 - $16,000', tag:false, engine:'70', cyl:4, features:['feat_heavy_1','feat_heavy_2','feat_heavy_3'] },
+  { id:'t254g', model:'T-254G', hp:25, typeKey:'product_type_crawler', price:'$5,500 - $7,200', tag:true, engine:'25', cyl:3, features:['feat_crawler_1','feat_crawler_2','feat_crawler_3'] },
+  { id:'t354', model:'T-354', hp:35, typeKey:'product_type_compact', price:'$5,800 - $7,500', tag:false, engine:'35', cyl:3, features:['feat_compact_1','feat_compact_2','feat_compact_3'] }
+];
+
+let currentLang = localStorage.getItem('agripro_lang') || 'zh';
+
+/* ===== Tractor SVG ===== */
+function tractorSVG() {
+  return `<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="60" width="50" height="40" rx="6" fill="#2d6a1e"/>
+    <rect x="55" y="38" width="35" height="30" rx="4" fill="#1b4d12"/>
+    <rect x="48" y="28" width="12" height="14" rx="3" fill="#333"/>
+    <circle cx="30" cy="104" r="22" fill="#333" stroke="#555" stroke-width="3"/>
+    <circle cx="30" cy="104" r="10" fill="#888"/>
+    <circle cx="135" cy="104" r="22" fill="#333" stroke="#555" stroke-width="3"/>
+    <circle cx="135" cy="104" r="10" fill="#888"/>
+    <rect x="82" y="60" width="70" height="24" rx="4" fill="#f0a500"/>
+    <rect x="78" y="50" width="8" height="14" rx="2" fill="#555"/>
+    <line x1="160" y1="72" x2="185" y2="72" stroke="#555" stroke-width="3"/>
+  </svg>`;
+}
+
+/* ===== Render Products ===== */
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const t = i18n[currentLang];
+  grid.innerHTML = products.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        ${tractorSVG()}
+        ${p.tag ? `<span class="product-tag">${t.tag_new}</span>` : ''}
+      </div>
+      <div class="product-body">
+        <h3>${p.model}</h3>
+        <div class="product-type">${t[p.typeKey]}</div>
+        <div class="product-specs">
+          <span class="product-spec"><span class="spec-icon">⚡</span> ${p.hp}${t.hp}</span>
+          <span class="product-spec"><span class="spec-icon">🔩</span> ${p.engine} ${t.spec_engine}</span>
+          <span class="product-spec"><span class="spec-icon">🔄</span> ${p.cyl} ${t.spec_cylinder}</span>
+        </div>
+        <ul class="product-features">
+          ${p.features.map(f => `<li>${t[f]}</li>`).join('')}
+        </ul>
+        <div class="product-price">${p.price} <small>(${t.price})</small></div>
+      </div>
+    </div>
+  `).join('');
+
+  // Update product select options
+  const select = document.getElementById('product');
+  select.innerHTML = `<option value="">${t.form_product_placeholder}</option>`
+    + products.map(p => `<option value="${p.model}">${p.model} — ${t[p.typeKey]} (${p.hp}${t.hp})</option>`).join('');
+}
+
+/* ===== Apply Translations ===== */
+function applyTranslations() {
+  const t = i18n[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      const placeholderKey = el.getAttribute('data-i18n-placeholder');
+      if (placeholderKey && t[placeholderKey]) el.placeholder = t[placeholderKey];
+    } else if (t[key] !== undefined) {
+      // For hero_title which contains <span> and <br>, use innerHTML
+      if (key === 'hero_title') {
+        el.innerHTML = t[key];
+      } else {
+        el.textContent = t[key];
+      }
+    }
+  });
+  document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+  renderProducts();
+}
+
+/* ===== Language Toggle ===== */
+function toggleLang() {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('agripro_lang', currentLang);
+  applyTranslations();
+  document.getElementById('langToggle').textContent = currentLang === 'zh' ? 'EN / 中文' : '中文 / EN';
+}
+
+/* ===== Mobile Menu ===== */
+function toggleMobileMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Close mobile menu on link click
+document.getElementById('navLinks').addEventListener('click', function(e) {
+  if (e.target.tagName === 'A') this.classList.remove('open');
+});
+
+/* ===== Form Validation & Submit ===== */
+function handleSubmit(e) {
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('name');
+  const email = document.getElementById('email');
+  const product = document.getElementById('product');
+  const message = document.getElementById('message');
+
+  [name, email, product, message].forEach(el => {
+    document.getElementById(el.id + 'Group').classList.remove('error');
+  });
+
+  if (!name.value.trim()) {
+    document.getElementById('nameGroup').classList.add('error');
+    valid = false;
+  }
+  if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+    document.getElementById('emailGroup').classList.add('error');
+    valid = false;
+  }
+  if (!product.value) {
+    document.getElementById('productGroup').classList.add('error');
+    valid = false;
+  }
+  if (!message.value.trim()) {
+    document.getElementById('messageGroup').classList.add('error');
+    valid = false;
+  }
+
+  if (valid) {
+    showToast(i18n[currentLang].toast_success);
+    document.getElementById('inquiryForm').reset();
+  }
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+/* ===== Back to Top ===== */
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 500) {
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+});
+
+/* ===== Active Nav Link on Scroll ===== */
+window.addEventListener('scroll', function() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+  });
+  links.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+/* ===== Init ===== */
+applyTranslations();
+document.getElementById('langToggle').textContent = currentLang === 'zh' ? 'EN / 中文' : '中文 / EN';
+</script>
+
+</body>
+</html>
